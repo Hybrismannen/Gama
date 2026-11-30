@@ -13,6 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("requested", "served", "backlog", "total_requests", "total_served")
 IMAGE_TAG = "gamaplatform/gama:2025.06.4"
 
+def metric_value(variable):
+    # GAMA 2025.06.4 XMLWriter writes element text, not the legacy value attribute.
+    raw = variable.get("value", variable.text)
+    if raw is None or not re.fullmatch(r"[+-]?\d+(?:\.0+)?", raw.strip()):
+        raise ValueError("missing or non-integral GAMA metric: " + variable.attrib["name"])
+    return int(raw.strip().split(".")[0])
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -80,7 +87,7 @@ def parse_outputs(work, request, cases):
             raise ValueError("incorrect step count for case "+case["id"])
         prior_req = prior_served = 0
         for n, step in enumerate(steps):
-            vals = {v.attrib["name"]: int(float(v.attrib["value"])) for v in step.findall("Variable") if v.attrib["name"] in FIELDS}
+            vals = {v.attrib["name"]: metric_value(v) for v in step.findall("Variable") if v.attrib["name"] in FIELDS}
             if set(vals) != set(FIELDS) or min(vals.values()) < 0:
                 raise ValueError("invalid metrics")
             if vals["requested"] > request["parameters"]["population"] or vals["served"] > case["capacity"]:
@@ -112,6 +119,9 @@ def main():
     work=args.work.resolve()
     request,cases=prepare(work,args.image)
     if args.prepare_only: return
+    pin = json.loads((ROOT / "runtime/runtime.json").read_text())["image_digest"]
+    if args.image != "gamaplatform/gama@" + pin:
+        raise ValueError("runtime does not match observed development pin")
     work.chmod(0o777)
     cmd=["docker","run","--rm","--platform","linux/amd64","--network","none","--memory","6g","--cpus","2","--pids-limit","512","-v",str(work)+":/work",args.image,"-m","3g","-hpc","1","/work/plan.xml","/work/raw"]
     subprocess.run(cmd, check=True, timeout=600)
