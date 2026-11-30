@@ -1,0 +1,15 @@
+meta {
+  name: Uppsala population 2025
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://api.kolada.se/v3/data/kpi/N01951/municipality/0380/year/2025
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
