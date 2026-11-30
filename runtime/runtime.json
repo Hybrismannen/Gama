@@ -1,0 +1,10 @@
+{
+  "engine": "GAMA",
+  "version": "2025.06.4",
+  "image_tag": "gamaplatform/gama:2025.06.4",
+  "image_digest": null,
+  "pin_state": "RELEASE_TAG_SELECTED__IMAGE_DIGEST_RESOLVED_AND_RECORDED_PER_RUN",
+  "platform": "linux/amd64",
+  "scope": "SYNTHETIC_DEVELOPMENT_ONLY",
+  "upstream": "https://github.com/gama-platform/gama/releases/tag/2025.06.4"
+}
