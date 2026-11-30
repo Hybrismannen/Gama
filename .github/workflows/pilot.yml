@@ -1,0 +1,44 @@
+name: WP04 municipal pilot
+on:
+  push:
+    branches: [devops/wp04-pilot]
+    paths:
+      - 'pilot/**'
+      - 'tests/**'
+      - '.github/workflows/pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+      - name: Acquire pinned open boundary and dependencies
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --max-time 120 'https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/SWE/ADM2/geoBoundaries-SWE-ADM2.geojson' -o "$RUNNER_TEMP/swe-adm2.geojson"
+          echo "32a33e84a294b7dfdc95977d71fd141c6bf3815acc6f4122a9364ef03580dcde  $RUNNER_TEMP/swe-adm2.geojson" | sha256sum -c
+          docker pull --platform linux/amd64 gamaplatform/gama@sha256:9afb78e9dda5dbda44dafabcbff13a83fb379e11632419f59d9b0ead53bd5f21
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core gdal-bin
+      - name: Execute municipal pilot
+        run: python3 -m pilot.run --boundary "$RUNNER_TEMP/swe-adm2.geojson" --work outputs/pilot
+      - name: GIS interchange QA
+        run: |
+          set -euo pipefail
+          ogr2ogr -f GPKG -nln uppsala_scenario_context -a_srs EPSG:4326 outputs/pilot/uppsala-scenario-context.gpkg outputs/pilot/uppsala-scenario-context.geojson
+          ogrinfo -ro -al -so outputs/pilot/uppsala-scenario-context.gpkg | tee outputs/pilot/gis-qa.txt
+          grep -q 'Feature Count: 1' outputs/pilot/gis-qa.txt
+          sha256sum outputs/pilot/uppsala-scenario-context.gpkg outputs/pilot/gis-qa.txt | tee outputs/pilot/gis-checksums.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: wp04-municipal-pilot
+          path: outputs/pilot/
+          if-no-files-found: warn
+          retention-days: 7
