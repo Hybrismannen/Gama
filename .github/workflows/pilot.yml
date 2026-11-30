@@ -28,6 +28,19 @@ jobs:
           sudo apt-get install -y --no-install-recommends r-base-core gdal-bin
       - name: Execute municipal pilot
         run: python3 -m pilot.run --boundary "$RUNNER_TEMP/swe-adm2.geojson" --work outputs/pilot
+      - name: Verify archived evidence and exact deterministic replay
+        run: |
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          evidence=json.loads(Path("evidence/wp04/execution.json").read_text())
+          sha=lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          expected=evidence["pilot_result"]["artifacts"]
+          assert sha("evidence/wp04/summary.csv")==expected["summary.csv"]
+          for name in ("source.json","service_capacity.gaml","plan.xml","cases.json","metrics.csv","summary.csv","uppsala-context.geojson","uppsala-scenario-context.geojson"):
+              assert sha(Path("outputs/pilot")/name)==expected[name], name
+          print("Archived summary and eight deterministic pilot artifacts match the first verified execution.")
+          PY
       - name: GIS interchange QA
         run: |
           set -euo pipefail
