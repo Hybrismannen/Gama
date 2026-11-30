@@ -1,0 +1,21 @@
+name: Foundation checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+      - name: Validate CDX declaration with pinned public reference
+        run: |
+          curl --fail --silent --show-error --location --max-time 30 https://raw.githubusercontent.com/Hybrismannen/Conductellence-/1.0.0/DISTRIBUTION/cdx-anchor-check.py -o /tmp/cdx-anchor-check.py
+          test "$(git hash-object /tmp/cdx-anchor-check.py)" = e389f5c218f060f5ac8c9aa6bca15d90a360c079
+          python3 /tmp/cdx-anchor-check.py
