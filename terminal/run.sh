@@ -8,10 +8,9 @@ OUT="${1:-outputs/terminal-$(date -u +%Y%m%dT%H%M%SZ)}"
 mkdir -p "$(dirname "$OUT")"; mkdir "$OUT"
 OUT="$(cd "$OUT" && pwd)"
 GAMA_IMAGE="$(python3 -c 'import json; print("gamaplatform/gama@"+json.load(open("runtime/runtime.json"))["image_digest"])')"
-QGIS_TAG="qgis/qgis:3.44.16-noble"
+QGIS_IMAGE="qgis/qgis@sha256:d2f082a96edf27655430e400a4a0acd14a147b9dd47f25710f6699eae9493ea6"
 docker pull --platform linux/amd64 "$GAMA_IMAGE"
-docker pull --platform linux/amd64 "$QGIS_TAG"
-QGIS_IMAGE="$(docker image inspect --format '{{index .RepoDigests 0}}' "$QGIS_TAG")"
+docker pull --platform linux/amd64 "$QGIS_IMAGE"
 case "$QGIS_IMAGE" in qgis/qgis@sha256:*) ;; *) echo "Invalid QGIS image pin"; exit 1;; esac
 printf '%s\n' "$QGIS_IMAGE" > "$OUT/qgis-image.txt"
 (cd terminal/bruno && npx --yes --package @usebruno/cli@4.3.0 bru run --reporter-json "$OUT/bruno-report.json")
