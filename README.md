@@ -1,28 +1,29 @@
-# GAMA simulation infrastructure
+# GAMA — simulation infrastructure
 
 Development repository for reproducible simulation models and adapters for the upstream [GAMA Platform](https://gama-platform.org/). This repository is not a fork or distribution of GAMA.
 
-**Status:** development foundation with a candidate reference model and headless toolchain; no production integration or digital-twin certification.
+**Development baseline v0.1 candidate.** Verified headless GAMA runtime, repeatable synthetic simulations, Python/R scientific toolchain and a public-data municipal capacity pilot. No production dispatch, central Estate admission or calibrated digital-twin certification.
 
-## Purpose
+## What it does
+- Execute agent-based GAML models with a pinned GAMA 2025.06.4 container.
+- Version inputs, assumptions, seeds and model source; verify result balances and fixed-seed replays.
+- Process simulation metrics in Python and R.
+- Export geographic context and scenario results for QGIS/GDAL.
+- Maintain bounded integration contracts for orchestration and domain review, without changing authoritative source data.
 
-Maintain versioned model source, explicit simulation assumptions, input/output contracts, repeatable experiments and verification. Simulation outputs are conditional model results, not observations or proof of causation.
+## Start here
+| Task | Guide |
+| --- | --- |
+| Understand architecture | [Architecture](docs/architecture.md) |
+| Install / run desktop or headless | [Runtime guide](docs/runtime.md) |
+| Execute municipal pilot | [Pilot guide](docs/pilot.md) |
+| Review release and limitations | [Development release record](docs/release-v0.1.md) |
+| Inspect actual pilot results | [Verified summary](evidence/wp04/summary.csv) and [execution evidence](evidence/wp04/execution.json) |
 
 ## Repository guide
-
-- `docs/` — public-safe architecture and operating notes
-- `schemas/` — candidate machine-readable contracts
-- `registry/` — candidate model catalogue
-- `tests/` — foundation and runtime-adapter checks
-- `models/` and `experiments/` — synthetic reference model and experiment
-- `runtime/` — headless execution adapter
-- `examples/` — synthetic geography fixture
-- `integrations/r/` — result analysis
-- [Runtime guide](docs/runtime.md) — local and cloud operation, limitations
-- `.cdx/` — local governance declaration (not runtime verification)
+`models/` GAML; `experiments/` reference experiment; `runtime/` headless adapter and image pin; `pilot/` municipal experiment; `integrations/r/` statistics; `schemas/` candidate contracts; `registry/` model catalogue; `tests/` validation; `evidence/` public-safe summaries and manifests. Governance hooks are declarations, not production authorisation.
 
 ## Publication boundary
+Public visibility is not an open-source licence. No upstream binaries, private project information, credentials, personal data or proprietary models may be committed here without explicit rights and publication review. No licence is granted by this scaffold; licensing decision remains pending. Internal integration records remain access-controlled.
 
-Public visibility is not an open-source licence. No upstream binaries, private project information, credentials, personal data or proprietary models may be committed here without explicit rights and publication review. No licence is granted by this scaffold; licensing decision remains pending. Internal integration records remain in access-controlled locations.
-
-No network service, remote dispatch, scheduled execution or automated external effect is enabled by this foundation.
+Simulation outputs are conditional model results, not empirical observations, causal proof or recommendations for actual municipal resource allocation. No network service, remote dispatch, scheduled execution or automated external effect is enabled by this baseline.
