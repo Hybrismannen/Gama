@@ -22,10 +22,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
-      - name: Resolve GAMA stable image digest
+      - name: Pull pinned GAMA image
         run: |
-          docker pull --platform linux/amd64 gamaplatform/gama:2025.06.4
-          image=$(docker image inspect --format '{{index .RepoDigests 0}}' gamaplatform/gama:2025.06.4)
+          image="gamaplatform/gama@$(python3 -c 'import json; print(json.load(open("runtime/runtime.json"))["image_digest"])')"
+          docker pull --platform linux/amd64 "$image"
           echo "GAMA_IMAGE=$image" >> "$GITHUB_ENV"
           echo "GAMA image: $image" >> "$GITHUB_STEP_SUMMARY"
       - name: Execute actual GAMA and verify outputs
