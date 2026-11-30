@@ -29,11 +29,11 @@ class Reference(unittest.TestCase):
                     elem=ET.SubElement(root,"Step",id=str(step))
                     vals=(1,1,0,step+1,step+1)
                     for k,v in zip(FIELDS,vals):
-                        ET.SubElement(elem,"Variable",name=k,value=str(v))
+                        ET.SubElement(elem,"Variable",name=k,type="INT").text = str(v)
                 ET.ElementTree(root).write(w/"raw"/("simulation-outputs"+c["id"]+".xml"))
             self.assertEqual(parse_outputs(w,req,cases)["verification_state"],"PASS")
             p=w/"raw/simulation-outputs0.xml"
             tree=ET.parse(p)
-            tree.getroot().find(".//Variable[@name='backlog']").set("value","99")
+            tree.getroot().find(".//Variable[@name='backlog']").text = "99"
             tree.write(p)
             with self.assertRaises(ValueError): parse_outputs(w,req,cases)
