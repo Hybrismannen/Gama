@@ -11,6 +11,10 @@ Development repository for reproducible simulation models and adapters for the u
 - Export geographic context and scenario results for QGIS/GDAL.
 - Maintain bounded integration contracts for orchestration and domain review, without changing authoritative source data.
 
+## Terminal toolchain
+
+See [Bruno–R–QGIS–GAMA terminal workflow](docs/terminal-toolchain.md) for the public-data end-to-end runner and Mac bootstrap. The local Mac must produce its own execution receipt; cloud verification is not local installation.
+
 ## Start here
 | Task | Guide |
 | --- | --- |
