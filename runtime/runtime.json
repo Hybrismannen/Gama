@@ -2,9 +2,10 @@
   "engine": "GAMA",
   "version": "2025.06.4",
   "image_tag": "gamaplatform/gama:2025.06.4",
-  "image_digest": null,
-  "pin_state": "RELEASE_TAG_SELECTED__IMAGE_DIGEST_RESOLVED_AND_RECORDED_PER_RUN",
+  "image_digest": "sha256:9afb78e9dda5dbda44dafabcbff13a83fb379e11632419f59d9b0ead53bd5f21",
+  "pin_state": "OBSERVED_UPSTREAM_DIGEST_PINNED_FOR_DEVELOPMENT",
   "platform": "linux/amd64",
   "scope": "SYNTHETIC_DEVELOPMENT_ONLY",
-  "upstream": "https://github.com/gama-platform/gama/releases/tag/2025.06.4"
+  "upstream": "https://github.com/gama-platform/gama/releases/tag/2025.06.4",
+  "digest_evidence": "https://github.com/Hybrismannen/Gama/actions/runs/46531798163/job/142247351894"
 }
