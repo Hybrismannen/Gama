@@ -36,7 +36,10 @@ class Foundation(unittest.TestCase):
             self.assertEqual(s["properties"]["epistemic_state"]["const"], "SCENARIO_CALCULATED")
         req = read("schemas/simulation-request.schema.json")
         self.assertTrue({"authority_ref", "mandate_ref", "random_seeds", "model", "runtime"} <= set(req["required"]))
-        self.assertEqual(read("registry/models.json")["models"], [])
+        self.assertEqual(read("registry/models.json")["status"], "CANDIDATE")
+        for model in read("registry/models.json")["models"]:
+            self.assertEqual(model["state"], "CANDIDATE")
+            self.assertTrue((ROOT / model["source"]).is_file())
 
 if __name__ == "__main__":
     unittest.main()

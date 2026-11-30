@@ -2,7 +2,7 @@
 
 Development repository for reproducible simulation models and adapters for the upstream [GAMA Platform](https://gama-platform.org/). This repository is not a fork or distribution of GAMA.
 
-**Status:** development foundation; no runnable model, production integration or digital-twin certification yet.
+**Status:** development foundation with a candidate reference model and headless toolchain; no production integration or digital-twin certification.
 
 ## Purpose
 
@@ -13,7 +13,12 @@ Maintain versioned model source, explicit simulation assumptions, input/output c
 - `docs/` — public-safe architecture and operating notes
 - `schemas/` — candidate machine-readable contracts
 - `registry/` — candidate model catalogue
-- `tests/` — foundation checks
+- `tests/` — foundation and runtime-adapter checks
+- `models/` and `experiments/` — synthetic reference model and experiment
+- `runtime/` — headless execution adapter
+- `examples/` — synthetic geography fixture
+- `integrations/r/` — result analysis
+- [Runtime guide](docs/runtime.md) — local and cloud operation, limitations
 - `.cdx/` — local governance declaration (not runtime verification)
 
 ## Publication boundary

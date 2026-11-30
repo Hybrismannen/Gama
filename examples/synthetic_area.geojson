@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_id": "SYN-001",
+        "vintage": "synthetic-v1",
+        "population": 60,
+        "capacity": 12
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18,
+              59
+            ],
+            [
+              18.01,
+              59
+            ],
+            [
+              18.01,
+              59.01
+            ],
+            [
+              18,
+              59.01
+            ],
+            [
+              18,
+              59
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

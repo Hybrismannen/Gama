@@ -1,0 +1,15 @@
+{
+  "id": "synthetic-service-capacity",
+  "population": 60,
+  "capacities": [
+    12,
+    24
+  ],
+  "demand_probability": 0.3,
+  "seeds": [
+    42,
+    73
+  ],
+  "steps": 20,
+  "scope": "SYNTHETIC_DEVELOPMENT_ONLY"
+}
