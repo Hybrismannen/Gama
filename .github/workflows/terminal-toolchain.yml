@@ -1,0 +1,27 @@
+name: Terminal toolchain — Bruno R QGIS GAMA
+on:
+  push:
+    branches: [devops/terminal-toolchain]
+    paths: ['terminal/**', '.github/workflows/terminal-toolchain.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  toolchain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          node --version
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core
+      - run: bash terminal/run.sh outputs/terminal-ci
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: terminal-toolchain-evidence
+          path: outputs/terminal-ci/
+          retention-days: 7
