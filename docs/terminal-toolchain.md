@@ -27,7 +27,7 @@ The output directory must be new. No source fixture is silently substituted when
 - Bruno: open `terminal/bruno` as a collection.
 - RStudio: open `terminal/calibrate.R` or `pilot/summarise.R`, using files in the chosen output directory.
 - QGIS: open `qgis-input.gpkg` and `qgis-results.gpkg` from that run directory. On Mac: `open -a QGIS /absolute/path/to/qgis-results.gpkg` if QGIS is installed.
-- GAMA Desktop: open `models/service_capacity.gaml` and the service experiment. The terminal execution uses the upstream pinned container, not the native desktop process.
+- GAMA Desktop: right-click User models → Import → GAMA Project; select the cloned repository root (contains `.project`), select `FF-GAMA`, leave Copy projects into workspace unchecked, finish, and open `models/service_capacity.gaml` and the service experiment. This links the actual Git working tree. Native GUI import is not yet locally verified. The terminal execution uses the upstream pinned container, not the native desktop process.
 
 ## Scope and evidence
 CI verifies the terminal runner in Linux. Local Mac execution is only verified when its own receipt has been inspected. No private FF-Spatial assets or QGIS bridge jobs used, no canonical UDL/FFOS writes, no secrets. No automatic source update or background task. Full outputs remain local or short-lived CI artifacts. This is a bounded public-data experiment, not a fully calibrated digital twin.
