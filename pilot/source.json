@@ -1,0 +1,45 @@
+{
+  "municipality": "Uppsala",
+  "municipality_code": "0380",
+  "population": 249726,
+  "population_date": "2025-12-31",
+  "population_source": "https://www.uppsala.se/kommun-och-politik/statistik-om-uppsala/befolkningsutveckling-foregaende-ar/",
+  "population_crosscheck": "https://www.scb.se/pressmeddelande/lagsta-folkokningen-pa-25-ar",
+  "population_extraction": "Manually transcribed public aggregate, crosschecked against SCB and municipal publication",
+  "boundary": {
+    "id": "SWE-ADM2-70781695",
+    "year": 2017,
+    "license": "CC0-1.0",
+    "metadata": "https://www.geoboundaries.org/api/current/gbOpen/SWE/ADM2/",
+    "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/SWE/ADM2/geoBoundaries-SWE-ADM2.geojson",
+    "sha256": "32a33e84a294b7dfdc95977d71fd141c6bf3815acc6f4122a9364ef03580dcde",
+    "role": "CARTOGRAPHIC_CONTEXT_ONLY__NOT_2025_BOUNDARY_OR_TRAVEL_ANALYSIS"
+  },
+  "assumptions": {
+    "agents": 250,
+    "steps": 20,
+    "probabilities": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "capacities": [
+      50,
+      75,
+      100
+    ],
+    "seeds": [
+      42,
+      73,
+      101,
+      137,
+      211,
+      313,
+      419,
+      523,
+      631,
+      743
+    ]
+  },
+  "scope": "PUBLIC_AGGREGATE_AND_SYNTHETIC_ASSUMPTIONS_ONLY"
+}
