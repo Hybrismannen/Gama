@@ -4,13 +4,13 @@
 Public synthetic fixture only. No FFOS dispatch, CDX runtime decision, live API, external data import, deployment or persistent storage upload. Development markers in request manifests are not authorisation credentials. Simulation is conditional and not a digital twin or empirical finding.
 
 ## Version
-Selected upstream stable GAMA 2025.06.4, Linux amd64. The container tag is a discovery reference; pull it, resolve RepoDigests and run by the recorded immutable digest. The first observed digest must be reviewed before a fixed cross-run release lock is accepted. No upstream binaries redistributed. Sources: https://hub.docker.com/r/gamaplatform/gama/tags and https://gama-platform.org/wiki/HeadlessLegacy .
+Selected upstream stable GAMA 2025.06.4, Linux amd64. The first cloud run resolved the upstream image digest, now recorded in runtime/runtime.json and required for development executions. Production trust/acceptance is separate. The first execution exposed an upstream XML element-text format rather than the documented legacy attribute form; the parser was corrected against the pinned upstream XMLWriter source. No upstream binaries redistributed. Sources: https://hub.docker.com/r/gamaplatform/gama/tags and https://gama-platform.org/wiki/HeadlessLegacy .
 
 ## Local
 Install GAMA Desktop from https://gama-platform.org/download and open models/service_capacity.gaml; select service experiment. The GUI is a development interface only. For the identical headless Linux reference from a machine with Docker and Python 3:
 ```sh
-docker pull --platform linux/amd64 gamaplatform/gama:2025.06.4
-IMAGE=$(docker image inspect --format '{{index .RepoDigests 0}}' gamaplatform/gama:2025.06.4)
+IMAGE=gamaplatform/gama@sha256:9afb78e9dda5dbda44dafabcbff13a83fb379e11632419f59d9b0ead53bd5f21
+docker pull --platform linux/amd64 "$IMAGE"
 python3 -m runtime.reference --work outputs/reference --image "$IMAGE"
 Rscript integrations/r/summarise.R outputs/reference/metrics.csv outputs/reference/summary.csv
 ```
