@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+__pycache__/
+.venv/
+outputs/
+artifacts/
+private-data/
+*.gpkg
+*.sqlite
+*.db
