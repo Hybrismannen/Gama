@@ -1,5 +1,15 @@
 {
   "schema": "simulation.model-registry/v0.1",
   "status": "CANDIDATE",
-  "models": []
+  "models": [
+    {
+      "id": "service-capacity",
+      "version": "0.1",
+      "source": "models/service_capacity.gaml",
+      "experiment": "service",
+      "state": "CANDIDATE",
+      "scope": "SYNTHETIC_DEVELOPMENT_ONLY",
+      "empirical_validation": "NOT_PERFORMED"
+    }
+  ]
 }
