@@ -18,6 +18,9 @@ ogrinfo -ro -al -so outputs/pilot/uppsala-scenario-context.gpkg
 ```
 Alternatively run the bounded workflows on the source revision where they exist. No long-running server, credentials or automated external effects. GAMA Desktop and QGIS can be used for manual inspection; neither desktop application was tested. Do not feed the result into Actual or accepted Design state.
 
+## Independent replay
+[Second pilot run](https://github.com/Hybrismannen/Gama/actions/runs/46534597150) completed successfully, matching the first execution byte-for-byte for all eight deterministic artifacts including metrics and summary. The archived CSV SHA-256 also matches the first execution. GIS container file bytes are not asserted deterministic. This is repeatability within the pinned development model, not empirical validation.
+
 ## Evidence and limits
 [Exact pilot execution](https://github.com/Hybrismannen/Gama/actions/runs/46534196767), [artifact](https://github.com/Hybrismannen/Gama/actions/runs/46534196767/artifacts/15431109404), [durable log-derived summary](../evidence/wp04/summary.csv), [evidence manifest](../evidence/wp04/execution.json). Artifact retention 7 days; raw metrics and GeoPackage are not yet in approved permanent storage. The population observation is public and the boundary data is CC0; repository software licence remains undecided. No upstream binaries redistributed. Source and manifest allow regeneration, not guarantee byte equality of environment-specific GeoPackage files.
 
