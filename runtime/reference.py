@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from runtime.engine_gate import run_engine
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("requested", "served", "backlog", "total_requests", "total_served")
@@ -70,7 +71,7 @@ def prepare(work, image):
                     ET.SubElement(outs, "Output", name=field, framerate="1", id=str(i))
     ET.ElementTree(plan).write(work / "plan.xml", encoding="utf-8", xml_declaration=True)
     ref = lambda id, version, path: {"id":id,"version":version,"sha256":digest(path)}
-    request = {"schema_version":"0.1","simulation_id":cfg["id"],"model":ref("service-capacity","0.1",model),"runtime":{"id":"gama-linux-amd64","version":"2025.06.4","sha256":image.split("sha256:")[1]},"datasets":[ref("synthetic-area","synthetic-v1",ROOT/"examples/synthetic_area.geojson")],"geography":ref("SYN-001","synthetic-v1",ROOT/"examples/synthetic_area.geojson"),"parameters":{"population":cfg["population"],"capacities":cfg["capacities"],"demand_probability":cfg["demand_probability"]},"random_seeds":cfg["seeds"],"steps":cfg["steps"],"authority_ref":"DEVELOPMENT_FIXTURE_ONLY","mandate_ref":"WP02_SYNTHETIC_ONLY","project_ref":"REFERENCE_FIXTURE","output_contract":"reference-csv-v0.1","epistemic_state":"SCENARIO_CALCULATED"}
+    request = {"schema_version":"0.1","simulation_id":cfg["id"],"model":ref("service-capacity","0.2",model),"runtime":{"id":"gama-linux-amd64","version":"2025.06.4","sha256":image.split("sha256:")[1]},"datasets":[ref("synthetic-area","synthetic-v1",ROOT/"examples/synthetic_area.geojson")],"geography":ref("SYN-001","synthetic-v1",ROOT/"examples/synthetic_area.geojson"),"parameters":{"population":cfg["population"],"capacities":cfg["capacities"],"demand_probability":cfg["demand_probability"]},"random_seeds":cfg["seeds"],"steps":cfg["steps"],"authority_ref":"DEVELOPMENT_FIXTURE_ONLY","mandate_ref":"WP02_SYNTHETIC_ONLY","project_ref":"REFERENCE_FIXTURE","output_contract":"reference-csv-v0.1","epistemic_state":"SCENARIO_CALCULATED"}
     (work / "request.json").write_text(json.dumps(request, indent=2)+"\n")
     (work / "cases.json").write_text(json.dumps(cases, indent=2)+"\n")
     return request, cases
@@ -124,7 +125,8 @@ def main():
         raise ValueError("runtime does not match observed development pin")
     work.chmod(0o777)
     cmd=["docker","run","--rm","--platform","linux/amd64","--network","none","--memory","6g","--cpus","2","--pids-limit","512","-v",str(work)+":/work",args.image,"-m","3g","-hpc","1","/work/plan.xml","/work/raw"]
-    subprocess.run(cmd, check=True, timeout=600)
+    gate=run_engine(cmd,work,600)
+    (work/"engine-verification.json").write_text(json.dumps(gate,indent=2)+"\n")
     print(json.dumps(parse_outputs(work,request,cases),indent=2))
 
 if __name__=="__main__":
