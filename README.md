@@ -8,6 +8,8 @@ Development repository for reproducible simulation models and adapters for the u
 
 **GAMA_SIMULATION** is a candidate shared computational tool, not an agent or domain authority. [Read the capability and Estate interface reference](docs/estate-capability.md) for the architecture, responsibilities, consumption workflow, current verification boundaries and planned modelling development. Domain systems retain their own canonical state; production dispatch and central CDX admission are not yet established.
 
+**Latest programme audit:** [FF-GAMA-AUD-20261201-001](docs/audits/FF-GAMA-AUD-20261201-001.md) — bounded experimental capability demonstrated; production HOLD.
+
 ## What it does
 - Execute agent-based GAML models with a pinned GAMA 2025.06.4 container.
 - Version inputs, assumptions, seeds and model source; verify result balances and fixed-seed replays.
