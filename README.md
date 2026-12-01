@@ -4,6 +4,10 @@ Development repository for reproducible simulation models and adapters for the u
 
 **Development baseline v0.1 — bounded experimental use.** Verified headless GAMA runtime, repeatable synthetic simulations, Python/R scientific toolchain and a public-data municipal capacity pilot. No production dispatch, central Estate admission or calibrated digital-twin certification.
 
+## Estate position and consumer reference
+
+**GAMA_SIMULATION** is a candidate shared computational tool, not an agent or domain authority. [Read the capability and Estate interface reference](docs/estate-capability.md) for the architecture, responsibilities, consumption workflow, current verification boundaries and planned modelling development. Domain systems retain their own canonical state; production dispatch and central CDX admission are not yet established.
+
 ## What it does
 - Execute agent-based GAML models with a pinned GAMA 2025.06.4 container.
 - Version inputs, assumptions, seeds and model source; verify result balances and fixed-seed replays.
