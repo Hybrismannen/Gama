@@ -1,0 +1,237 @@
+{
+  "schema": "gama.devops-programme/v1",
+  "programme": "FF-GAMA-DEV-002",
+  "predecessor": "FF-GAMA-DEV-001",
+  "framework": "FFOS-DEVOPS-OM-001@1.1",
+  "level": "L3",
+  "planning_source": "6682451629d0e3ea517aa4a7bed45393fd39c002",
+  "phase": "PLAN",
+  "production": "HOLD",
+  "streams": {
+    "SHARED": "Baseline coordination",
+    "S01": "Runtime and toolchain",
+    "S02": "Scientific engine",
+    "S03": "User environment",
+    "S04": "Estate and evidence",
+    "S05": "Consolidation"
+  },
+  "work_packages": [
+    {
+      "id": "WP05",
+      "title": "Source reconciliation and baseline freeze",
+      "stream": "SHARED",
+      "level": "L2",
+      "acceptance_dependencies": [],
+      "state": "PLANNED",
+      "definition_of_done": "Exact source pins, contradictions, dependency register; preserve historical records.",
+      "audit_findings": "A12,A13,A06"
+    },
+    {
+      "id": "WP06",
+      "title": "GAMA runtime remediation",
+      "stream": "S01",
+      "level": "L2",
+      "acceptance_dependencies": [
+        "WP05"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Clean reference/pilot execution, error injection rejected, logs retained.",
+      "audit_findings": "A01,A14"
+    },
+    {
+      "id": "WP07",
+      "title": "Statistical checkpoint and terminal integration",
+      "stream": "S01",
+      "level": "L2",
+      "acceptance_dependencies": [
+        "WP05",
+        "WP06"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Header-aware R, five studio checkpoints reconciled, six-stage terminal run at one pin.",
+      "audit_findings": "A02,A10"
+    },
+    {
+      "id": "WP08",
+      "title": "Durable evidence and provenance",
+      "stream": "S04",
+      "level": "L3",
+      "acceptance_dependencies": [],
+      "state": "PLANNED",
+      "definition_of_done": "Immediately assess expiring artifacts; authorized complete bundle restore and checksum readback.",
+      "audit_findings": "A05,A09"
+    },
+    {
+      "id": "WP09",
+      "title": "Universal simulation contracts",
+      "stream": "S02",
+      "level": "L2",
+      "acceptance_dependencies": [
+        "WP05",
+        "WP06",
+        "WP07"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Versioned model-specific validation, resource limits, path safety and negative tests.",
+      "audit_findings": "A08,A09,A10"
+    },
+    {
+      "id": "WP10",
+      "title": "Reusable GAML model library",
+      "stream": "S02",
+      "level": "L2",
+      "acceptance_dependencies": [
+        "WP09"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Two reference models reuse independently tested components.",
+      "audit_findings": "A15"
+    },
+    {
+      "id": "WP11",
+      "title": "Experiment laboratory",
+      "stream": "S02",
+      "level": "L2",
+      "acceptance_dependencies": [
+        "WP09",
+        "WP10"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Bounded repeatable batch, seed ledger and R aggregation with failures retained.",
+      "audit_findings": "A08,A11,A15"
+    },
+    {
+      "id": "WP12",
+      "title": "Scientific verification and calibration",
+      "stream": "S02",
+      "level": "L2",
+      "acceptance_dependencies": [
+        "WP07",
+        "WP11"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Model-specific methodological assessment; unsupported empirical claims marked unvalidated.",
+      "audit_findings": "A11"
+    },
+    {
+      "id": "WP13",
+      "title": "Spatial Scenario Studio v0.3",
+      "stream": "S03",
+      "level": "L2",
+      "acceptance_dependencies": [
+        "WP09",
+        "WP12"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Two approved geographies and configurations, verified spatial checkpoints and isolation.",
+      "audit_findings": "A09,A10,A11,A15"
+    },
+    {
+      "id": "WP14",
+      "title": "Unified local scientific workbench",
+      "stream": "S03",
+      "level": "L2",
+      "acceptance_dependencies": [
+        "WP07",
+        "WP13"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Actual Mac receipt and inspection across four applications; no cloud substitution.",
+      "audit_findings": "A07,A14"
+    },
+    {
+      "id": "WP15",
+      "title": "Headless execution and portability",
+      "stream": "S01",
+      "level": "L2",
+      "acceptance_dependencies": [
+        "WP08",
+        "WP13",
+        "WP14"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Pinned isolated execution; local/cloud semantic equivalence and failure recovery.",
+      "audit_findings": "A14,A15"
+    },
+    {
+      "id": "WP16",
+      "title": "CDX applicability and runtime binding",
+      "stream": "S04",
+      "level": "L3",
+      "acceptance_dependencies": [
+        "WP05",
+        "WP09"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Actual authority disposition and fail-closed consequential enforcement; rights decision.",
+      "audit_findings": "A03,A06"
+    },
+    {
+      "id": "WP17",
+      "title": "FFOS dispatch integration",
+      "stream": "S04",
+      "level": "L3",
+      "acceptance_dependencies": [
+        "WP08",
+        "WP15",
+        "WP16"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Authorised traceable dispatch, cancellation, idempotency, revocation and receipts.",
+      "audit_findings": "A04"
+    },
+    {
+      "id": "WP18",
+      "title": "Domain consumption and adoption",
+      "stream": "S04",
+      "level": "L3",
+      "acceptance_dependencies": [
+        "WP12",
+        "WP16",
+        "WP17"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "One owner-approved request-to-review cycle without unauthorized canonical writes.",
+      "audit_findings": "A04,A09,A11"
+    },
+    {
+      "id": "WP19",
+      "title": "Independent system acceptance",
+      "stream": "S05",
+      "level": "L3",
+      "acceptance_dependencies": [
+        "WP05",
+        "WP06",
+        "WP07",
+        "WP08",
+        "WP09",
+        "WP10",
+        "WP11",
+        "WP12",
+        "WP13",
+        "WP14",
+        "WP15",
+        "WP16",
+        "WP17",
+        "WP18"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Independent evidence-based dispositions; no concealed critical failure.",
+      "audit_findings": "A01-A15"
+    },
+    {
+      "id": "WP20",
+      "title": "Release, documentation and closeout",
+      "stream": "S05",
+      "level": "L3",
+      "acceptance_dependencies": [
+        "WP19"
+      ],
+      "state": "PLANNED",
+      "definition_of_done": "Living user docs from start under S03; final release disposition, recovery and learning.",
+      "audit_findings": "A13",
+      "parallel_documentation_stream": "S03"
+    }
+  ],
+  "execution_note": "Dependencies constrain acceptance, not independent planning/design or isolated fixture implementation. Evidence triage WP08 starts immediately; rights and authorization precede any transfer. No streams running or WPs accepted by this record."
+}
