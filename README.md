@@ -4,6 +4,17 @@ Development repository for reproducible simulation models and adapters for the u
 
 **Development baseline v0.1 — bounded experimental use.** Verified headless GAMA runtime, repeatable synthetic simulations, Python/R scientific toolchain and a public-data municipal capacity pilot. No production dispatch, central Estate admission or calibrated digital-twin certification.
 
+## User portal — start here
+
+| I want to… | Go to |
+| --- | --- |
+| Learn GAMA step by step | [User wiki](docs/wiki/README.md) |
+| Run my first model | [Desktop walkthrough](docs/wiki/first-simulation.md) |
+| Ask a question / choose a workflow | [Guided Q&A](docs/wiki/qa.md) |
+| Run reproducible experiments | [Headless and toolchain guide](docs/wiki/toolchain.md) |
+| See current capabilities and development | [Dashboard](docs/DASHBOARD.md) |
+| Understand parallel Dev Ops 2 | [Programme register](docs/devops/FF-GAMA-DEV-002/README.md) |
+
 ## Estate position and consumer reference
 
 **GAMA_SIMULATION** is a candidate shared computational tool, not an agent or domain authority. [Read the capability and Estate interface reference](docs/estate-capability.md) for the architecture, responsibilities, consumption workflow, current verification boundaries and planned modelling development. Domain systems retain their own canonical state; production dispatch and central CDX admission are not yet established.
