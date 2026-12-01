@@ -1,0 +1,19 @@
+name: Spatial Scenario Studio consumer contracts
+on:
+  push:
+    branches: [devops/terminal-toolchain]
+    paths: ['models/spatial_scenario_studio.gaml','studio/**','tests/test_studio_bundle.py','.github/workflows/spatial-studio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_studio_bundle.py -v
+      - run: python3 -m compileall -q studio
+# Live end-to-end verification is owned by the external spatial producer.
+# No private credentials or direct source downloads in this consumer workflow.

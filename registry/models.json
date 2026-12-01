@@ -10,6 +10,28 @@
       "state": "CANDIDATE",
       "scope": "SYNTHETIC_DEVELOPMENT_ONLY",
       "empirical_validation": "NOT_PERFORMED"
+    },
+    {
+      "id": "spatial-scenario-studio",
+      "version": "0.2",
+      "source": "models/spatial_scenario_studio.gaml",
+      "experiment": "spatial_studio",
+      "state": "CANDIDATE",
+      "scope": "PUBLIC_CONTEXT_SYNTHETIC_AGENTS",
+      "empirical_validation": "NOT_PERFORMED",
+      "desktop_display": "V0.1_VERIFIED__V0.2_NOT_VERIFIED",
+      "prior_headless_check": {
+        "commit": "1a88b4422729c3cf0a4ddc41ed11aca90ab5fd80",
+        "run": 46545499397,
+        "conclusion": "success"
+      },
+      "input_contract": "spatial-studio-input/v1",
+      "default_population": "R_DERIVED_EXTERNAL_INPUT",
+      "verification": {
+        "source_to_gama": "PASSED_TWO_MUNICIPALITIES",
+        "output_readback": "SEPARATE_ACCEPTANCE",
+        "consumer_commit": "0582a7fa911eadac20c7be8ac3015e25a4f244ed"
+      }
     }
   ]
 }

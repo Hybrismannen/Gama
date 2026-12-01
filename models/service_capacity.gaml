@@ -18,10 +18,9 @@ global {
         requested <- 0;
         served <- 0;
         ask resident {
-            if flip(demand_probability) {
-                requested <- requested + 1;
-            }
+            requested_now <- flip(demand_probability);
         }
+        requested <- length(resident where each.requested_now);
         total_requests <- total_requests + requested;
         backlog <- backlog + requested;
         served <- min([capacity, backlog]);
@@ -31,6 +30,7 @@ global {
 }
 
 species resident {
+    bool requested_now <- false;
 }
 
 experiment service type: gui {

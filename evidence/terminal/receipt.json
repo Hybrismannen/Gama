@@ -1,0 +1,40 @@
+{
+  "source": "Actual terminal receipt extracted from completed job log",
+  "run": 46536448616,
+  "job": 142263528060,
+  "artifact": {
+    "id": 15434521263,
+    "sha256": "c88f24167a2ec0a7cf8e775823ca06756889791bb28ca587910e61e646379db6",
+    "expires_at": "2026-12-07T23:26:46Z"
+  },
+  "receipt": {
+    "state": "PASS",
+    "scope": "BOUNDED_PUBLIC_DEVELOPMENT",
+    "source_commit": "e375ef78128c8b2a47acb5468533346f7300d3f6",
+    "gama_image": "gamaplatform/gama@sha256:9afb78e9dda5dbda44dafabcbff13a83fb379e11632419f59d9b0ead53bd5f21",
+    "qgis_image": "qgis/qgis@sha256:d2f082a96edf27655430e400a4a0acd14a147b9dd47f25710f6699eae9493ea6",
+    "stages": [
+      "BRUNO_LIVE_HTTP",
+      "QGIS_INPUT",
+      "R_PARAMETER_DERIVATION",
+      "GAMA_HEADLESS",
+      "R_ANALYSIS",
+      "QGIS_OUTPUT"
+    ],
+    "artifacts": {
+      "bruno-report.json": "48b4c637688a08d53b5e59104627dcd502a4de3f9f7be2d69ba8b66ff033843b",
+      "population.json": "1fa915391cbd329810ef8cccabf7b9ab803a278df211e6b926efdae368c830d7",
+      "qgis-image.txt": "85ee6c998c30bfe6f22c21988bb23e5555751137f52eb13afe9a8722b6bc44bc",
+      "qgis-input.gpkg": "ab7c6d40eea85bf4b68aa8d7a3b5f796648a5e6caaa136e1f75426d212080c91",
+      "qgis-input.csv": "bbe51be601de90e9e4bf59cf055be80e12c72b8f172c607fbb755748626da348",
+      "r-parameters.csv": "0a703fdf3765129c55b9f07cafaf247dc6917ea07feb3451cc21eab506add9a7",
+      "simulation/metrics.csv": "e96355a7d6233778be5f6460b1f7359467c1dbb77df809f878a6bc163ec5ac70",
+      "simulation/summary.csv": "4ab55943fa5201d79efb8fdea64ab2ec68f626e160b7a1d9f608b99f3a5ba65d",
+      "simulation/pilot-result.json": "c31ce969ee0de0e24348ab6d839a54d4b95a05e6023c639f8b4ed1068b1afec6",
+      "qgis-results.gpkg": "73f5e8e3407c5f150a33c2706529db429716b25b8384b2ea6042c667dccf5af9"
+    },
+    "production_authorization": false
+  },
+  "local_mac": "NOT_VERIFIED",
+  "cdx_production": "HOLD"
+}

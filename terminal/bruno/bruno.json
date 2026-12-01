@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "GAMA public municipal data",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

@@ -17,6 +17,14 @@ Development repository for reproducible simulation models and adapters for the u
 - Export geographic context and scenario results for QGIS/GDAL.
 - Maintain bounded integration contracts for orchestration and domain review, without changing authoritative source data.
 
+## Terminal toolchain
+
+See [Bruno–R–QGIS–GAMA terminal workflow](docs/terminal-toolchain.md) for the public-data end-to-end runner and Mac bootstrap. The local Mac must produce its own execution receipt; cloud verification is not local installation.
+
+## Spatial Scenario Studio
+
+[Spatial Scenario Studio v0.2](docs/spatial-studio.md) consumes a validated external geographic and R-parameter bundle, with interactive maps, synthetic agents and services, charts and cycle-based GIS exports. The previous v0.1 headless and desktop evidence is preserved; v0.2 acceptance is separate. No empirical accessibility or production claim.
+
 ## Start here
 | Task | Guide |
 | --- | --- |
