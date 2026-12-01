@@ -1,7 +1,7 @@
 model spatial_scenario_studio
 
 global {
-    file boundary_file <- geojson_file("../outputs/studio-input/municipality.geojson");
+    file boundary_file <- geojson_file("../outputs/studio-input/municipality.geojson", "EPSG:4326");
     geometry shape <- envelope(boundary_file);
     int population <- 250;
     int facility_count <- 5;
