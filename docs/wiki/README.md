@@ -17,3 +17,5 @@ Keep this wiki versioned with source, test walkthroughs on actual supported envi
 ## Next learning exercise
 
 [Build a simple simulation](build-a-model.md) — understand GAML structure, modify a learning copy and test a controlled scenario.
+
+[Design a reproducible experiment](experiment-design.md) — compare capacities and matched seeds.

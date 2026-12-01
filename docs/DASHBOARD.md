@@ -26,3 +26,7 @@ Snapshot: 2026-12-01; source inspected at 6682451629d0e3ea517aa4a7bed45393fd39c0
 | S05 | Waiting for verified outcomes | Acceptance and closeout |
 
 [GitHub Actions](https://github.com/Hybrismannen/Gama/actions) · [Open issues](https://github.com/Hybrismannen/Gama/issues) · [PRs](https://github.com/Hybrismannen/Gama/pulls). These are live links, not a live embedded status feed.
+
+## EO01 increment 02
+
+Terminal run [46653083237](https://github.com/Hybrismannen/Gama/actions/runs/46653083237) FAIL; synthetic reference [46653083281](https://github.com/Hybrismannen/Gama/actions/runs/46653083281) PASS. S01 isolation candidate f03678d6 pending actual verification; S02 experiment planner 0e23f8cb; S04 inventory c3160dd9 now six archives, custody HOLD. No accepted WPs.

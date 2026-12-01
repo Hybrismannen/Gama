@@ -34,7 +34,7 @@
       "acceptance_dependencies": [
         "WP05"
       ],
-      "state": "IMPLEMENTED_PENDING_TEST",
+      "state": "ISOLATION_CANDIDATE_PENDING_TEST",
       "definition_of_done": "Clean reference/pilot execution, error injection rejected, logs retained.",
       "audit_findings": "A01,A14"
     },
@@ -47,7 +47,7 @@
         "WP05",
         "WP06"
       ],
-      "state": "IN_PROGRESS",
+      "state": "FAIL_ENGINE_DEPENDENCY",
       "definition_of_done": "Header-aware R, five studio checkpoints reconciled, six-stage terminal run at one pin.",
       "audit_findings": "A02,A10"
     },
@@ -96,7 +96,7 @@
         "WP09",
         "WP10"
       ],
-      "state": "DESIGN",
+      "state": "IMPLEMENTED_PARTIAL",
       "definition_of_done": "Bounded repeatable batch, seed ledger and R aggregation with failures retained.",
       "audit_findings": "A08,A11,A15"
     },
