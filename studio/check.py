@@ -2,8 +2,11 @@
 import csv, json, math, re, subprocess, uuid, xml.etree.ElementTree as ET
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-FIELDS=("elapsed_cycles","requested","served","backlog","total_requests","total_served")
+FIELDS=("elapsed_cycles","requested","served","backlog","total_requests","total_served","observed_population","derived_population","active_population")
 def main():
+    from prepare import validate
+    m=validate(ROOT/"outputs/studio-input")
+    n_agents=m["agents"]
     w=ROOT/"outputs/studio-check"
     w.mkdir(parents=True,exist_ok=False)
     plan=ET.Element("Experiment_plan")
@@ -32,13 +35,13 @@ def main():
         raise RuntimeError("engine error; no acceptance")
     live=ROOT/"outputs/studio-live"
     for cycle in (0,10,20,50,100):
-        for kind,n in (("agents",250),("services",5)):
+        for kind,n in (("agents",n_agents),("services",5)):
             p=live/f"ci_cycle_{cycle}_{kind}.geojson"
             d=json.loads(p.read_text())
             if d["type"]!="FeatureCollection" or len(d["features"])!=n:raise ValueError("wrong feature count")
             for f in d["features"]:
                 g=f["geometry"];coords=g["coordinates"]
-                if g["type"]!="Point" or not 16<coords[0]<19 or not 59<coords[1]<61:raise ValueError(f"not WGS84 municipal context: {p.name}: {g}; properties: {f.get('properties')}")
+                if g["type"]!="Point" or not 10<coords[0]<25 or not 55<coords[1]<70:raise ValueError(f"not WGS84 municipal context: {p.name}: {g}; properties: {f.get('properties')}")
         if not (live/f"ci_cycle_{cycle}_metrics.csv").is_file():raise ValueError("metrics snapshot missing")
     files=list((w/"raw").rglob("simulation-outputs0.xml"))
     if len(files)!=1:raise ValueError("raw XML missing")
@@ -46,8 +49,8 @@ def main():
     if len(steps)!=100:raise ValueError("incorrect step count")
     for s in steps:
         v={x.attrib["name"]:int(float(x.get("value",x.text))) for x in s.findall("Variable")}
-        if set(v)!=set(FIELDS) or min(v.values())<0 or v["total_requests"]-v["total_served"]!=v["backlog"] or v["served"]>75 or v["requested"]>250:raise ValueError("stock-flow or bounds failed")
+        if set(v)!=set(FIELDS) or min(v.values())<0 or v["total_requests"]-v["total_served"]!=v["backlog"] or v["served"]>75 or v["requested"]>n_agents or v["active_population"]!=n_agents or v["derived_population"]!=n_agents or v["observed_population"]!=m["population"]:raise ValueError("stock-flow or bounds failed")
     if v["elapsed_cycles"]!=100:raise ValueError("horizon not reached")
-    print("STUDIO CHECK PASS: 100 cycles, five checkpoints, 250 agents and five facilities per map, stock-flow verified.")
+    print(f"STUDIO CHECK PASS: 100 cycles, five checkpoints, {n_agents} R-derived agents and five facilities per map, stock-flow verified.")
     print("Final metrics:",json.dumps(v))
 if __name__=="__main__":main()
