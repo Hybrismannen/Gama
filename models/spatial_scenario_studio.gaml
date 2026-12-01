@@ -3,13 +3,16 @@ model spatial_scenario_studio
 global {
     file boundary_file <- geojson_file("../outputs/studio-input/municipality.geojson", "EPSG:4326");
     geometry shape <- envelope(boundary_file);
-    int population <- 250;
+    matrix input_parameters <- matrix(csv_file("../outputs/studio-input/parameters.csv", ",", false));
+    int observed_population <- int(input_parameters[0,0]);
+    int derived_population <- int(input_parameters[1,0]);
+    int population <- derived_population;
     int facility_count <- 5;
     int capacity_per_site <- 15;
     float demand_probability <- 0.30;
     int horizon <- 100;
     bool pause_at_end <- true;
-    string run_label <- "session";
+    string run_label <- "bound_session";
     int elapsed_cycles <- 0;
     int requested <- 0;
     int served <- 0;
@@ -91,7 +94,7 @@ species service_site {
 }
 
 experiment spatial_studio type: gui {
-    parameter "Population" var: population min: 10 max: 1000;
+    parameter "Synthetic population (scenario override)" var: population min: 1 max: 2000;
     parameter "Synthetic facilities" var: facility_count min: 1 max: 10;
     parameter "Capacity per facility" var: capacity_per_site min: 0 max: 100;
     parameter "Demand probability" var: demand_probability min: 0.0 max: 1.0;
@@ -99,6 +102,9 @@ experiment spatial_studio type: gui {
     parameter "Pause at horizon" var: pause_at_end;
     parameter "Export label" var: run_label;
     output synchronized: true {
+        monitor "Source population" value: observed_population;
+        monitor "R-derived agents" value: derived_population;
+        monitor "Active agents" value: length(resident);
         monitor "Completed cycles" value: elapsed_cycles;
         monitor "New demand" value: requested;
         monitor "Served" value: served;
@@ -106,7 +112,7 @@ experiment spatial_studio type: gui {
         monitor "Coverage (%)" value: coverage * 100;
         monitor "Total requests" value: total_requests;
         monitor "Total served" value: total_served;
-        display "Uppsala | Synthetic service geography" type: 2d {
+        display "Municipal context | Synthetic service geography" type: 2d {
             species municipal_area;
             species resident;
             species service_site;
@@ -130,6 +136,9 @@ experiment studio_check type: gui {
     parameter "Pause at horizon" var: pause_at_end;
     parameter "Export label" var: run_label;
     output {
+        monitor "observed_population" value: observed_population;
+        monitor "derived_population" value: derived_population;
+        monitor "active_population" value: length(resident);
         monitor "elapsed_cycles" value: elapsed_cycles;
         monitor "requested" value: requested;
         monitor "served" value: served;
