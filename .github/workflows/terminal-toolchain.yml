@@ -18,6 +18,7 @@ jobs:
           node --version
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends r-base-core
+      - run: python3 -m unittest discover -s tests -v
       - run: bash terminal/run.sh outputs/terminal-ci
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
