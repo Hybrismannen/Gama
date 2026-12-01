@@ -1,0 +1,3 @@
+# WP16–18 applicability discovery
+
+CDX source at 28185e8e613ed39d38b7b5c0d234c9129d62fd98: RUNTIME-INTEGRATION/README.md requires explicit authority/mandate, policy pin, revocation, SPETL, fail-closed effect mediation and reconciliation. Local anchor remains ANCHOR_DECLARED / NOT_VERIFIED, no enforcement points. CI conformance is not admission. FFOS source e166a24ad61195cadd5838415d4b52da324b86fc owns dispatch; FF-Spatial 7d2a817f3c651b242b1be38c6b57a9bebde872e5 owns spatial assets; no cross-repo write or new authority. Pius HARP index at 1f3531ad13fa57c3ae3d94fd9df91b8b5936baf0 points to Appendix O, full appendix verification remains outstanding. Review state REFER_TO_CANONICAL_CONTROL; no decision inferred. Synthetic design only until authority and rights resolved.

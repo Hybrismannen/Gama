@@ -1,0 +1,34 @@
+{
+  "snapshot": "2026-12-01",
+  "state": "METADATA_VERIFIED_ARCHIVES_NOT_RESTORED",
+  "artifacts": [
+    {
+      "run": 46534196767,
+      "id": 15431109404,
+      "expires": "2026-12-07T23:11:18Z",
+      "sha256": "3053cdfcbf72bf3c5b5052c6c10d4d8dd9d21d32c4c1ce39162e172f2ee339bf",
+      "bytes": 113739
+    },
+    {
+      "run": 46534597150,
+      "id": 15433264354,
+      "expires": "2026-12-07T23:14:02Z",
+      "sha256": "73f78db5510a608b20935269f8a09f0843a4bd52edeee722b394a7ab18aeb1d6",
+      "bytes": 113743
+    },
+    {
+      "run": 46545499397,
+      "id": 15439125643,
+      "expires": "2026-12-08T00:29:03Z",
+      "sha256": "e26749b4b1be8893dfc1d4d1a06f126168d86bb797f699cff0c228c69a90e118",
+      "bytes": 388083
+    },
+    {
+      "run": 46561705752,
+      "id": 15445278269,
+      "expires": "2026-12-08T02:32:41Z",
+      "sha256": "ebb6f64ba2cf5ebded352bd7adee5578ce5b5ed8af51fcb6a163a8212913450f",
+      "bytes": 443899
+    }
+  ]
+}
