@@ -68,8 +68,27 @@ def main():
     shutil.copyfile(ROOT/"pilot/source.json",w/"source.json");shutil.copyfile(ROOT/"models/service_capacity.gaml",w/"service_capacity.gaml")
     cases=build_plan(w,cfg);pin=json.loads((ROOT/"runtime/runtime.json").read_text())["image_digest"]
     w.chmod(0o777)
-    gate=run_engine(["docker","run","--rm","--platform","linux/amd64","--network","none","--memory","6g","--cpus","2","--pids-limit","512","-v",str(w)+":/work","gamaplatform/gama@"+pin,"-m","3g","-hpc","1","/work/plan.xml","/work/raw"],w,900)
-    (w/"engine-verification.json").write_text(json.dumps(gate,indent=2)+"\n")
+    # Separate engine processes prevent experiment lifecycle overlap. Preserve each case's evidence.
+    plan=ET.parse(w/"plan.xml").getroot()
+    raw=w/"raw";raw.mkdir()
+    receipts=[]
+    for sim in plan:
+        case=sim.attrib["id"]
+        stage=w/"isolated"/case
+        stage.mkdir(parents=True)
+        stage.chmod(0o777)
+        shutil.copyfile(w/"service_capacity.gaml",stage/"service_capacity.gaml")
+        single=ET.Element("Experiment_plan");single.append(sim)
+        ET.ElementTree(single).write(stage/"plan.xml",encoding="utf-8",xml_declaration=True)
+        cmd=["docker","run","--rm","--platform","linux/amd64","--network","none","--memory","6g","--cpus","2","--pids-limit","512","-v",str(stage)+":/work","gamaplatform/gama@"+pin,"-m","3g","-hpc","1","/work/plan.xml","/work/raw"]
+        try:
+            gate=run_engine(cmd,stage,120)
+        except Exception:
+            (w/"engine-verification.json").write_text(json.dumps({"status":"FAIL","failed_case":case,"completed_cases":receipts},indent=2)+"\n")
+            raise
+        shutil.copytree(stage/"raw",raw/case)
+        receipts.append({"case":case,**gate})
+    (w/"engine-verification.json").write_text(json.dumps({"status":"PASS","strategy":"ISOLATED_ENGINE_PER_CASE","cases":receipts},indent=2)+"\n")
     check=parse(w,cfg,cases)
     subprocess.run(["Rscript",str(ROOT/"pilot/summarise.R"),str(w/"metrics.csv"),str(w/"summary.csv")],check=True,timeout=60)
     # Independent Python validation of R summary and paired data.

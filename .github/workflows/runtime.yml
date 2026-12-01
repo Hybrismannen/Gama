@@ -1,7 +1,7 @@
 name: WP02 synthetic runtime
 on:
   push:
-    branches: [devops/wp02-runtime]
+    branches: [devops/wp02-runtime, devops2/s01-engine-diagnostics]
     paths:
       - '.github/workflows/runtime.yml'
       - 'runtime/**'

@@ -1,0 +1,3 @@
+# WP06 isolation experiment
+
+Run 46653083237 failed again with ConcurrentModificationException; eight-case reference passed. Hypothesis: engine lifecycle overlap across larger experiment plans. Candidate isolates each of 90 cases in its own pinned engine process, preserving original case IDs, seeds, plan and verification. No change to GAML behavioural rules. This may substantially increase execution time; 90-minute CI cap remains. Failure of any case stops the run and preserves its stage logs. This is a hypothesis test, not verified root cause or performance solution. Historical hashes remain unchanged; fresh results must be independently compared. No production authorization.
