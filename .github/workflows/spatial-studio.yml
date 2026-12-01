@@ -1,0 +1,28 @@
+name: Spatial Scenario Studio check
+on:
+  push:
+    branches: [devops/terminal-toolchain]
+    paths: ['models/spatial_scenario_studio.gaml','studio/**','.github/workflows/spatial-studio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 studio/prepare.py
+      - run: docker pull --platform linux/amd64 gamaplatform/gama@sha256:9afb78e9dda5dbda44dafabcbff13a83fb379e11632419f59d9b0ead53bd5f21
+      - run: python3 studio/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: spatial-studio-evidence
+          path: |
+            outputs/studio-input/
+            outputs/studio-live/
+            outputs/studio-check/
+          retention-days: 7
