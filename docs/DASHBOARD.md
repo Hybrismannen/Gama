@@ -14,15 +14,15 @@ Snapshot: 2026-12-01; source inspected at 6682451629d0e3ea517aa4a7bed45393fd39c0
 
 ## Dev Ops 2
 
-16 WPs planned; 0 accepted in this successor programme. No streams claimed running. [Parallel plan](devops/FF-GAMA-DEV-002/README.md) · [Machine status](devops/FF-GAMA-DEV-002/WP-REGISTER.json).
+16 WPs registered; 0 accepted. EO01 activated; four streams have source increments or discovery records. No background execution claimed. [Parallel plan](devops/FF-GAMA-DEV-002/README.md) · [Machine status](devops/FF-GAMA-DEV-002/WP-REGISTER.json).
 
 | Stream | Current state | Next |
 |---|---|---|
-| Shared | PLAN | Source pins and contradictions |
-| S01 | PLAN | Engine and terminal remediation |
-| S02 | PLAN | Contracts and model design |
-| S03 | PLAN; initial docs proposed | User guide review and studio design |
-| S04 | PLAN | Evidence retention triage and applicability |
+| Shared | BUILD | Initial source pins recorded; cross-repo reconciliation incomplete |
+| S01 | BUILD / TEST pending | [PR #8](https://github.com/Hybrismannen/Gama/pull/8) — fail-closed diagnostic increment |
+| S02 | BUILD / TEST pending | [PR #9](https://github.com/Hybrismannen/Gama/pull/9) — bounded reference validator |
+| S03 | BUILD | [PR #7](https://github.com/Hybrismannen/Gama/pull/7) — wiki and tutorial; Mac acceptance pending |
+| S04 | BUILD / HOLD | [PR #10](https://github.com/Hybrismannen/Gama/pull/10) — archive inventory; binary transfer pending |
 | S05 | Waiting for verified outcomes | Acceptance and closeout |
 
 [GitHub Actions](https://github.com/Hybrismannen/Gama/actions) · [Open issues](https://github.com/Hybrismannen/Gama/issues) · [PRs](https://github.com/Hybrismannen/Gama/pulls). These are live links, not a live embedded status feed.

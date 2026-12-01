@@ -5,7 +5,7 @@
   "framework": "FFOS-DEVOPS-OM-001@1.1",
   "level": "L3",
   "planning_source": "6682451629d0e3ea517aa4a7bed45393fd39c002",
-  "phase": "PLAN",
+  "phase": "BUILD",
   "production": "HOLD",
   "streams": {
     "SHARED": "Baseline coordination",
@@ -22,7 +22,7 @@
       "stream": "SHARED",
       "level": "L2",
       "acceptance_dependencies": [],
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "definition_of_done": "Exact source pins, contradictions, dependency register; preserve historical records.",
       "audit_findings": "A12,A13,A06"
     },
@@ -34,7 +34,7 @@
       "acceptance_dependencies": [
         "WP05"
       ],
-      "state": "PLANNED",
+      "state": "IMPLEMENTED_PENDING_TEST",
       "definition_of_done": "Clean reference/pilot execution, error injection rejected, logs retained.",
       "audit_findings": "A01,A14"
     },
@@ -47,7 +47,7 @@
         "WP05",
         "WP06"
       ],
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "definition_of_done": "Header-aware R, five studio checkpoints reconciled, six-stage terminal run at one pin.",
       "audit_findings": "A02,A10"
     },
@@ -57,7 +57,7 @@
       "stream": "S04",
       "level": "L3",
       "acceptance_dependencies": [],
-      "state": "PLANNED",
+      "state": "HOLD_ARCHIVE_TRANSFER",
       "definition_of_done": "Immediately assess expiring artifacts; authorized complete bundle restore and checksum readback.",
       "audit_findings": "A05,A09"
     },
@@ -71,7 +71,7 @@
         "WP06",
         "WP07"
       ],
-      "state": "PLANNED",
+      "state": "IMPLEMENTED_PARTIAL",
       "definition_of_done": "Versioned model-specific validation, resource limits, path safety and negative tests.",
       "audit_findings": "A08,A09,A10"
     },
@@ -83,7 +83,7 @@
       "acceptance_dependencies": [
         "WP09"
       ],
-      "state": "PLANNED",
+      "state": "DESIGN",
       "definition_of_done": "Two reference models reuse independently tested components.",
       "audit_findings": "A15"
     },
@@ -96,7 +96,7 @@
         "WP09",
         "WP10"
       ],
-      "state": "PLANNED",
+      "state": "DESIGN",
       "definition_of_done": "Bounded repeatable batch, seed ledger and R aggregation with failures retained.",
       "audit_findings": "A08,A11,A15"
     },
@@ -109,7 +109,7 @@
         "WP07",
         "WP11"
       ],
-      "state": "PLANNED",
+      "state": "DESIGN",
       "definition_of_done": "Model-specific methodological assessment; unsupported empirical claims marked unvalidated.",
       "audit_findings": "A11"
     },
@@ -122,7 +122,7 @@
         "WP09",
         "WP12"
       ],
-      "state": "PLANNED",
+      "state": "DESIGN",
       "definition_of_done": "Two approved geographies and configurations, verified spatial checkpoints and isolation.",
       "audit_findings": "A09,A10,A11,A15"
     },
@@ -135,7 +135,7 @@
         "WP07",
         "WP13"
       ],
-      "state": "PLANNED",
+      "state": "HOLD_LOCAL_ACCEPTANCE",
       "definition_of_done": "Actual Mac receipt and inspection across four applications; no cloud substitution.",
       "audit_findings": "A07,A14"
     },
@@ -149,7 +149,7 @@
         "WP13",
         "WP14"
       ],
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "definition_of_done": "Pinned isolated execution; local/cloud semantic equivalence and failure recovery.",
       "audit_findings": "A14,A15"
     },
@@ -162,7 +162,7 @@
         "WP05",
         "WP09"
       ],
-      "state": "PLANNED",
+      "state": "HOLD_ADMISSION",
       "definition_of_done": "Actual authority disposition and fail-closed consequential enforcement; rights decision.",
       "audit_findings": "A03,A06"
     },
@@ -176,7 +176,7 @@
         "WP15",
         "WP16"
       ],
-      "state": "PLANNED",
+      "state": "DESIGN_ONLY",
       "definition_of_done": "Authorised traceable dispatch, cancellation, idempotency, revocation and receipts.",
       "audit_findings": "A04"
     },
@@ -190,7 +190,7 @@
         "WP16",
         "WP17"
       ],
-      "state": "PLANNED",
+      "state": "DESIGN_ONLY",
       "definition_of_done": "One owner-approved request-to-review cycle without unauthorized canonical writes.",
       "audit_findings": "A04,A09,A11"
     },
@@ -227,11 +227,18 @@
       "acceptance_dependencies": [
         "WP19"
       ],
-      "state": "PLANNED",
+      "state": "DOCUMENTATION_IN_PROGRESS",
       "definition_of_done": "Living user docs from start under S03; final release disposition, recovery and learning.",
       "audit_findings": "A13",
       "parallel_documentation_stream": "S03"
     }
   ],
-  "execution_note": "Dependencies constrain acceptance, not independent planning/design or isolated fixture implementation. Evidence triage WP08 starts immediately; rights and authorization precede any transfer. No streams running or WPs accepted by this record."
+  "execution_note": "Director activated EO01; scoped source increments submitted for review. No autonomous background workers or accepted WPs. Acceptance prerequisites remain binding.",
+  "execution_order": "EO01",
+  "evidence": {
+    "S01": "https://github.com/Hybrismannen/Gama/pull/8",
+    "S02": "https://github.com/Hybrismannen/Gama/pull/9",
+    "S03": "https://github.com/Hybrismannen/Gama/pull/7",
+    "S04": "https://github.com/Hybrismannen/Gama/pull/10"
+  }
 }

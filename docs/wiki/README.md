@@ -13,3 +13,7 @@ Repository-hosted wiki for the GAMA scientific workbench. Start with the desktop
 [Upstream GAMA documentation](https://gama-platform.org/) · [Architecture](../architecture.md) · [Estate capability](../estate-capability.md).
 
 Keep this wiki versioned with source, test walkthroughs on actual supported environments, and distinguish documented instructions from observed operator results. No credentials or private inputs in this public repo.
+
+## Next learning exercise
+
+[Build a simple simulation](build-a-model.md) — understand GAML structure, modify a learning copy and test a controlled scenario.
