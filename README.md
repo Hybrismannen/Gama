@@ -1,5 +1,10 @@
 # GAMA — simulation infrastructure
 
+## Cross-application workflow tag — BRQG-Flow
+
+`BRQG-Flow` identifies the ordered **Bruno → R → QGIS → GAMA** workflow under the extensible `XXX-Flow` naming convention. Gama owns the simulation and its statistical integration, not the overall workflow. See the [workflow tag register/reference](docs/flow-tags.json). This is descriptive metadata only; existing runtime, governance and release boundaries remain unchanged.
+
+
 Development repository for reproducible simulation models and adapters for the upstream [GAMA Platform](https://gama-platform.org/). This repository is not a fork or distribution of GAMA.
 
 **Development baseline v0.1 — bounded experimental use.** Verified headless GAMA runtime, repeatable synthetic simulations, Python/R scientific toolchain and a public-data municipal capacity pilot. No production dispatch, central Estate admission or calibrated digital-twin certification.
