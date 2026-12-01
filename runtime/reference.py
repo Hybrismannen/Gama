@@ -1,4 +1,5 @@
 """Generate and validate the bounded synthetic GAMA reference experiment."""
+from runtime.reference_contract import validate_reference
 import argparse
 import csv
 import hashlib
@@ -48,6 +49,7 @@ def prepare(work, image):
     work.mkdir(parents=True, exist_ok=False)
     p = load_fixture()
     cfg = json.loads((ROOT / "experiments/reference.json").read_text())
+    validate_reference(cfg)
     if cfg["scope"] != "SYNTHETIC_DEVELOPMENT_ONLY" or cfg["population"] != p["population"] or cfg["capacities"][0] != p["capacity"]:
         raise ValueError("fixture mismatch")
     if not 1 <= cfg["steps"] <= 100 or not 0 <= cfg["demand_probability"] <= 1 or len(cfg["seeds"]) > 4 or len(cfg["capacities"]) > 4:
