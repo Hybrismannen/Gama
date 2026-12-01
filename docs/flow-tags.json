@@ -1,0 +1,26 @@
+{
+  "schema": "ffos.flow-tag-reference/v1",
+  "status": "NAMING_REFERENCE_ONLY",
+  "effective_date": "2026-12-01",
+  "repository": "Hybrismannen/Gama",
+  "workflow_tag": "BRQG-Flow",
+  "family": "XXX-Flow",
+  "ordered_applications": [
+    "Bruno",
+    "R",
+    "QGIS",
+    "GAMA"
+  ],
+  "local_role": "GAMA simulation and R statistical integration",
+  "canonical_registry": {
+    "repository": "Motherpher/FFOS",
+    "path": "docs/specifications/flow-tags.json",
+    "candidate_commit": "7607cb916b42eb25be92ca17d87cd512dffa844d",
+    "target_ref": "main"
+  },
+  "rules": [
+    "Apply this exact workflow_tag to new applicable manifests, handoff records and evidence for the full four-application flow; distinguish planned from executed applications.",
+    "A changed application composition or order uses a different registered prefix and the -Flow suffix. Preserve existing historical identifiers.",
+    "This is a naming reference only. No runtime permission, publication approval, admission, release or change of canonical domain ownership is implied."
+  ]
+}
