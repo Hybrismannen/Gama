@@ -17,7 +17,7 @@ See [Bruno–R–QGIS–GAMA terminal workflow](docs/terminal-toolchain.md) for 
 
 ## Spatial Scenario Studio
 
-[Spatial Scenario Studio v0.1](docs/spatial-studio.md) adds an interactive municipal map, synthetic agents and service facilities, charts and cycle-based GIS exports. Headless check passed; native desktop display remains to be verified. No empirical accessibility or production claim.
+[Spatial Scenario Studio v0.2](docs/spatial-studio.md) consumes a validated external geographic and R-parameter bundle, with interactive maps, synthetic agents and services, charts and cycle-based GIS exports. The previous v0.1 headless and desktop evidence is preserved; v0.2 acceptance is separate. No empirical accessibility or production claim.
 
 ## Start here
 | Task | Guide |
