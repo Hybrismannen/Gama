@@ -3,6 +3,7 @@ import argparse,csv,hashlib,json,math,shutil,subprocess,sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from runtime.reference import metric_value,FIELDS
+from runtime.engine_gate import run_engine
 
 ROOT=Path(__file__).resolve().parents[1]
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -67,7 +68,8 @@ def main():
     shutil.copyfile(ROOT/"pilot/source.json",w/"source.json");shutil.copyfile(ROOT/"models/service_capacity.gaml",w/"service_capacity.gaml")
     cases=build_plan(w,cfg);pin=json.loads((ROOT/"runtime/runtime.json").read_text())["image_digest"]
     w.chmod(0o777)
-    subprocess.run(["docker","run","--rm","--platform","linux/amd64","--network","none","--memory","6g","--cpus","2","--pids-limit","512","-v",str(w)+":/work","gamaplatform/gama@"+pin,"-m","3g","-hpc","1","/work/plan.xml","/work/raw"],check=True,timeout=900)
+    gate=run_engine(["docker","run","--rm","--platform","linux/amd64","--network","none","--memory","6g","--cpus","2","--pids-limit","512","-v",str(w)+":/work","gamaplatform/gama@"+pin,"-m","3g","-hpc","1","/work/plan.xml","/work/raw"],w,900)
+    (w/"engine-verification.json").write_text(json.dumps(gate,indent=2)+"\n")
     check=parse(w,cfg,cases)
     subprocess.run(["Rscript",str(ROOT/"pilot/summarise.R"),str(w/"metrics.csv"),str(w/"summary.csv")],check=True,timeout=60)
     # Independent Python validation of R summary and paired data.
