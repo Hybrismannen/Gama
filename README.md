@@ -15,6 +15,10 @@ Development repository for reproducible simulation models and adapters for the u
 
 See [Bruno–R–QGIS–GAMA terminal workflow](docs/terminal-toolchain.md) for the public-data end-to-end runner and Mac bootstrap. The local Mac must produce its own execution receipt; cloud verification is not local installation.
 
+## Spatial Scenario Studio
+
+[Spatial Scenario Studio v0.1](docs/spatial-studio.md) adds an interactive municipal map, synthetic agents and service facilities, charts and cycle-based GIS exports. Headless check passed; native desktop display remains to be verified. No empirical accessibility or production claim.
+
 ## Start here
 | Task | Guide |
 | --- | --- |
