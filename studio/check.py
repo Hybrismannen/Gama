@@ -38,7 +38,7 @@ def main():
             if d["type"]!="FeatureCollection" or len(d["features"])!=n:raise ValueError("wrong feature count")
             for f in d["features"]:
                 g=f["geometry"];coords=g["coordinates"]
-                if g["type"]!="Point" or not 16<coords[0]<19 or not 59<coords[1]<61:raise ValueError("not WGS84 municipal context")
+                if g["type"]!="Point" or not 16<coords[0]<19 or not 59<coords[1]<61:raise ValueError(f"not WGS84 municipal context: {p.name}: {g}; properties: {f.get('properties')}")
         if not (live/f"ci_cycle_{cycle}_metrics.csv").is_file():raise ValueError("metrics snapshot missing")
     files=list((w/"raw").rglob("simulation-outputs0.xml"))
     if len(files)!=1:raise ValueError("raw XML missing")
